@@ -14,6 +14,10 @@ def catalogo():
                            trenes=Tren.query.all(),
                            tipos=TipoTren.query.all())
 
+@bp.route("/mapa")
+def mapa():
+    return render_template("mapa/index.html")
+
 @bp.route("/catalogo/buscar")
 def buscar():
     q = request.args.get("q", "").strip()

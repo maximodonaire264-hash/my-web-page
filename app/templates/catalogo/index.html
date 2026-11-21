@@ -1,10 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}Catálogo - Trenes argentinos{% endblock %}
 
+{% block content %}
 {% set filtros = filtros|default({}) %}
 {% set tipos = tipos|default([]) %}
-
-{% block content %}
 <div class="mx-auto max-w-6xl px-4 py-10">
   <h1 class="font-display text-5xl">Catálogo</h1>
   <p class="mt-2 text-riel max-w-prose">Locomotoras, coches motor y formaciones que circularon por la Argentina.</p>

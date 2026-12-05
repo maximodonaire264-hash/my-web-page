@@ -2,23 +2,38 @@ import argparse
 from pathlib import Path
 
 from app import create_app, db
+from app.catalogo_inicial import FICHAS
 from app.models import Tren, TipoTren
 from app.red_ferroviaria import ARCHIVO_RED, actualizar_red
 
 
 def cargar_catalogo():
-    ejemplos = [
-        ("Locomotora", "Tren de ejemplo 1", 1950, "Fabricante A"),
-        ("Pasajeros", "Tren de ejemplo 2", 1980, "Fabricante B"),
-    ]
-    for categoria, nombre, anio, fabricante in ejemplos:
-        tipo = TipoTren.query.filter_by(nombre=categoria).first()
+    # Las bases creadas con el seed anterior conservan los enlaces a sus fichas.
+    anteriores = {
+        "csr-mitre.jpg": ("Tren de ejemplo 1", 1950, "Fabricante A", "Locomotora"),
+        "baldwin.jpg": ("Tren de ejemplo 2", 1980, "Fabricante B", "Pasajeros"),
+    }
+    for imagen, ficha in FICHAS.items():
+        if Tren.query.filter_by(imagen=imagen).first() or Tren.query.filter_by(nombre=ficha["nombre"]).first():
+            continue
+        tren = None
+        if imagen in anteriores:
+            nombre, anio, fabricante, categoria = anteriores[imagen]
+            tren = Tren.query.filter_by(nombre=nombre, anio=anio, fabricante=fabricante,
+                                        descripcion="Descripción de ejemplo.", imagen=None).filter(
+                Tren.tipo.has(nombre=categoria)).first()
+        if tren is None:
+            tren = Tren()
+        tipo = TipoTren.query.filter_by(nombre=ficha["tipo"]).first()
         if tipo is None:
-            tipo = TipoTren(nombre=categoria)
-            db.session.add(tipo)
-        if not Tren.query.filter_by(nombre=nombre).first():
-            db.session.add(Tren(nombre=nombre, anio=anio, fabricante=fabricante,
-                                descripcion="Descripción de ejemplo.", tipo=tipo))
+            tipo = TipoTren(nombre=ficha["tipo"])
+        tren.nombre = ficha["nombre"]
+        tren.anio = ficha["anio"]
+        tren.fabricante = ficha["fabricante"]
+        tren.descripcion = ficha["descripcion"]
+        tren.imagen = imagen
+        tren.tipo = tipo
+        db.session.add(tren)
     db.session.commit()
 
 

@@ -1,10 +1,32 @@
 {% extends "base.html" %}
-{% block title %}{{ tren.nombre }}{% endblock %}
+{% block title %}{{ tren.nombre }} · Archivo ferroviario{% endblock %}
 {% block content %}
-<a href="{{ url_for('main.catalogo') }}" class="text-sm text-slate-500">← Volver al catálogo</a>
-<h1 class="text-3xl font-bold mt-2">{{ tren.nombre }}</h1>
-<p class="text-slate-500 mb-4">
-  {% if tren.tipo %}{{ tren.tipo.nombre }} · {% endif %}{{ tren.anio }} · {{ tren.fabricante }}
-</p>
-<p>{{ tren.descripcion }}</p>
+<a href="{{ url_for('main.catalogo') }}" class="enlace">← Volver al catálogo</a>
+<article class="ficha">
+  <div>
+    {% if tren.tipo %}<p class="dato">{{ tren.tipo.nombre }}</p>{% endif %}
+    <h1>{{ tren.nombre }}</h1>
+    <p class="ficha-descripcion">{{ tren.descripcion }}</p>
+    <dl class="especificaciones">
+      {% if tren.fabricante %}<div><dt>Fabricante</dt><dd>{{ tren.fabricante }}</dd></div>{% endif %}
+      {% if tren.anio %}<div><dt>Año de referencia</dt><dd>{{ tren.anio }}</dd></div>{% endif %}
+    </dl>
+    {% if referencia %}
+      <h2 class="dato">Fuentes</h2>
+      <ul class="fuentes">
+        {% for titulo, url in referencia.fuentes.items() %}<li><a href="{{ url }}">{{ titulo }}</a></li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+  {% if tren.imagen %}
+    <figure class="ficha-foto">
+      <img src="{{ url_for('static', filename='img/trenes/' ~ tren.imagen) }}" alt="{{ tren.nombre }}">
+      {% if referencia %}
+        <figcaption><a href="{{ referencia.original }}">{{ referencia.foto }}</a> ·
+          {% if referencia.url_licencia %}<a href="{{ referencia.url_licencia }}">{{ referencia.licencia }}</a>{% else %}{{ referencia.licencia }}{% endif %}
+        </figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+</article>
 {% endblock %}

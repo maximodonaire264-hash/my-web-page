@@ -25,7 +25,15 @@ Flask entrega esta copia local como GeoJSON en [`GET /api/red-ferroviaria`](http
 .\.venv\Scripts\python.exe seed.py --actualizar
 ```
 
-Podés repetir el seed sin duplicar los dos trenes de ejemplo del catálogo.
+Podés repetir el seed sin duplicar las fichas. En una base anterior, los dos ejemplos originales se actualizan conservando sus identificadores.
+
+## Cómo continuar el diseño
+
+El inicio se arma en `app/templates/index.html`. Incluye la portada fotográfica (`components/_portada.html`), la grilla del catálogo (`_lista_trenes.html`) y el recorrido Miguelete–Drago (`components/_tramo_mitre.html`). La grilla recibe una lista de trenes y le pasa cada objeto como `tren` a `components/_card_tren.html`. Si cambiás esa tarjeta, el cambio se ve también en el catálogo y en las búsquedas.
+
+La paleta, los estilos de cada componente y las reglas para celulares están en `app/static/css/archivo.css`. Para sumar un tren, agregá su foto en `app/static/img/trenes/`, copiá una ficha en `app/catalogo_inicial.py`, completá sus fuentes y crédito, y ejecutá `seed.py`. El catálogo muestra todas las fichas y la portada destaca las tres primeras por identificador.
+
+El tramo de la portada retoma el ejemplo Miguelete–Drago del [README de api-trenes](https://github.com/ariedro/api-trenes). El orden de las paradas corresponde al [diagrama de la línea Mitre](https://www.argentina.gob.ar/sites/default/files/alternativas_de_viaje_lm_2025_b.pdf#page=3). Cada enlace abre la estación correspondiente en el mapa local. Las fotos de Wikimedia Commons se redimensionaron para la web y se muestran con encuadre adaptable. Sus autores, originales y licencias figuran en la portada y las fichas.
 
 ## SQLAlchemy en Windows
 

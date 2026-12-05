@@ -1,0 +1,112 @@
+/* Identidad compartida: modificá estas variables para cambiar la paleta del sitio. */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  --papel: #f8f6ef;
+  --tinta: #162d34;
+  --fondo: #15343a;
+  --senal: #f4c65d;
+  --borde: #cccfc4;
+  --secundario: #526364;
+  --rotulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --editorial: Georgia, "Times New Roman", serif;
+}
+.sitio { background: var(--papel); color: var(--tinta); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
+.sitio figure { margin: 0; }
+.sitio :focus-visible { outline: 3px solid #187db6; outline-offset: 4px; }
+.salto { position: absolute; left: 1rem; top: -8rem; padding: .6rem 1rem; background: white; z-index: 2; }
+.salto:focus { top: .4rem; }
+.pagina, .barra-interior { width: min(1180px, calc(100% - 5rem)); margin-inline: auto; }
+.pagina { padding-block: clamp(1.2rem, 3vw, 2.5rem) 4rem; }
+.barra { border-bottom: 1px solid var(--borde); }
+.barra-interior { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.marca { display: inline-flex; align-items: center; gap: .65rem; font: 600 1.65rem/1 var(--rotulo); }
+.marca-emblema {
+  display: inline-grid; place-items: center; width: 2.55rem; height: 2.55rem;
+  background: var(--tinta); color: var(--senal); border-radius: .25rem;
+  font: italic 600 1.6rem/1 var(--rotulo); letter-spacing: -.09em; padding-right: .16em;
+  border-bottom: 4px double var(--senal);
+}
+.barra nav { display: flex; gap: clamp(1rem, 3vw, 2.2rem); }
+.barra nav a { padding: 1.4rem 0 1.15rem; border-bottom: 3px solid transparent; font-weight: 600; }
+.barra nav a[aria-current], .barra nav a:hover { border-color: #a96f09; }
+.enlace, .fuentes a, figcaption a { text-decoration: underline; text-underline-offset: .22em; }
+.enlace { font-weight: 600; }
+.enlace:hover, .fuentes a:hover { color: #80500a; }
+.dato { color: var(--secundario); font: 600 1rem/1.25 var(--rotulo); letter-spacing: .085em; text-transform: uppercase; }
+
+/* Portada: texto y fotografía pasan a una sola columna en pantallas chicas. */
+.portada { display: grid; grid-template-columns: 44% 56%; background: var(--fondo); color: #fffaf0; }
+.portada-texto { padding: clamp(1.7rem, 4vw, 3.75rem); align-self: center; }
+.portada h1 { font: 400 clamp(3.5rem, 5.7vw, 5.3rem)/.98 var(--editorial); letter-spacing: -.057em; }
+.portada h1 em { color: var(--senal); }
+.portada-texto p { max-width: 35ch; margin-block: 1.25rem 1.65rem; color: #e3e9df; }
+.boton { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.4rem; padding: .72rem 1.15rem; background: var(--senal); color: var(--tinta); font-weight: 700; border-radius: 2px; }
+.boton:hover { background: #ffdb86; }
+.portada-foto { position: relative; min-height: 23rem; }
+.portada-foto img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 46% 49%; }
+.portada-foto figcaption { position: absolute; inset: auto 0 0; background: linear-gradient(transparent, #0b1e23eb); padding: 3.5rem 1.25rem .85rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; }
+.portada-foto figcaption span { font: 600 1.22rem/1.2 var(--rotulo); }
+.portada-foto figcaption b { color: var(--senal); }
+.portada-foto small { font-size: .72rem; }
+
+/* La misma tarjeta se usa en inicio, catálogo y resultados de búsqueda. */
+.coleccion, .tramo { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.cabecera-seccion { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.1rem; }
+.cabecera-seccion h2, .tramo h2, .titulo-pagina, .ficha h1 { font: 400 clamp(2.1rem, 3.8vw, 3.2rem)/1.1 var(--editorial); letter-spacing: -.045em; }
+.grilla-trenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem); }
+.tarjeta-tren { border: 1px solid var(--borde); background: #fffefa; }
+.tarjeta-tren:hover { border-color: var(--tinta); }
+.tarjeta-tren > a { height: 100%; display: block; }
+.tarjeta-tren img { width: 100%; aspect-ratio: 1.95; object-fit: cover; }
+.tarjeta-cuerpo { padding: 1.05rem 1.15rem 1.25rem; }
+.tarjeta-tren h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem; margin-block: .45rem; font: 600 clamp(1.55rem, 2.4vw, 2.1rem)/1.1 var(--rotulo); }
+.tarjeta-tren h3 span { color: #886119; font: 400 1.35rem/1 sans-serif; }
+.fabricante, .tramo p:not(.dato) { color: var(--secundario); }
+
+/* El recorrido usa enlaces comunes. La línea y los puntos se dibujan con CSS. */
+.tramo { display: grid; grid-template-columns: 1fr 1.3fr; align-items: center; gap: 2rem; padding: 1.8rem 0; border-block: 1px solid var(--borde); }
+.tramo h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); margin: .45rem 0; }
+.paradas { display: flex; list-style: none; margin: 0; padding: 0; }
+.paradas li { position: relative; flex: 1; min-width: 0; text-align: center; }
+.paradas li:not(:last-child)::before { content: ""; position: absolute; top: .43rem; left: 50%; width: 100%; border-top: 3px solid #a77721; pointer-events: none; }
+.paradas a { position: relative; display: block; font: 600 1.08rem/1.14 var(--rotulo); }
+.paradas a::before { content: ""; display: block; width: 1rem; height: 1rem; margin: 0 auto .65rem; border: 3px solid var(--tinta); background: var(--papel); border-radius: 50%; }
+.paradas a:hover::before { background: var(--senal); }
+
+/* Páginas que reciben los enlaces del inicio. */
+.filtros { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .8rem; margin: 1.25rem 0 1.6rem; }
+.filtros label { display: grid; gap: .3rem; font-weight: 600; }
+.filtros label:first-child { flex: 1 1 16rem; }
+.filtros input, .filtros select, #estacion { min-width: 0; max-width: 100%; border: 1px solid #859291; background: #fffefa; padding: .55rem .7rem; }
+.ficha { margin-top: 1.6rem; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.ficha h1 { margin-block: .6rem 1.1rem; }
+.ficha-descripcion { font: 1.14rem/1.6 var(--editorial); }
+.especificaciones { margin: 1.6rem 0; border-top: 1px solid var(--borde); }
+.especificaciones div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--borde); padding-block: .65rem; }
+.especificaciones dt { color: var(--secundario); }
+.ficha-foto img { width: 100%; max-height: 30rem; object-fit: contain; background: #e7e6dc; }
+.ficha-foto figcaption, .fuentes { font-size: .87rem; margin-top: .5rem; }
+.fuentes { padding-left: 1.2rem; }
+
+@media (max-width: 760px) {
+  .pagina, .barra-interior { width: calc(100% - 2rem); }
+  .portada { grid-template-columns: 1fr; }
+  .portada-foto { min-height: 0; aspect-ratio: 2.2; }
+  .portada-texto p { max-width: 48ch; }
+  .tramo, .ficha { grid-template-columns: 1fr; }
+  .grilla-trenes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+}
+@media (max-width: 480px) {
+  .marca { font-size: 1.25rem; gap: .4rem; }
+  .marca-emblema { width: 1.85rem; height: 1.85rem; font-size: 1.15rem; }
+  .barra-interior, .barra nav { gap: .65rem; }
+  .barra nav a { padding-block: 1rem .85rem; font-size: .88rem; }
+  .portada-texto { padding: 1.6rem; }
+  .portada-foto { aspect-ratio: 1.8; }
+  .cabecera-seccion .enlace { font-size: .92rem; }
+}

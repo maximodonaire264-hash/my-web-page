@@ -1,0 +1,12 @@
+<section class="tramo" aria-labelledby="titulo-tramo">
+  <div>
+    <p class="dato">Línea Mitre · Ramal José León Suárez</p>
+    <h2 id="titulo-tramo">De Miguelete a Drago</h2>
+    <p>Elegí una estación para ubicarla en el mapa.</p>
+  </div>
+  <ol class="paradas" aria-label="Estaciones en orden de viaje hacia Retiro">
+    {% for nombre in ['Miguelete', 'Pueyrredón', 'General Urquiza', 'Luis María Drago'] %}
+      <li><a href="{{ url_for('main.mapa', estacion=nombre, linea='Mitre') }}">{{ nombre }}</a></li>
+    {% endfor %}
+  </ol>
+</section>

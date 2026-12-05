@@ -61,6 +61,13 @@ async function cargarRed() {
       capa.openPopup();
     }
   });
+  const parametros = new URLSearchParams(window.location.search);
+  const inicio = estaciones.findIndex(({ datos }) =>
+    datos.nombre === parametros.get('estacion') && datos.linea === parametros.get('linea'));
+  if (inicio >= 0) {
+    selector.value = String(inicio);
+    selector.dispatchEvent(new Event('change'));
+  }
   estado.textContent = `${estaciones.length} estaciones en la red.`;
 }
 

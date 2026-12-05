@@ -10,6 +10,7 @@
 
   <!-- Tu CSS (está en app/static/css/styles.css) -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  {% block extra_head %}{% endblock %}
 
   <!-- HTMX y Alpine -->
   <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
@@ -17,9 +18,16 @@
 </head>
 <body class="bg-balasto text-tinta font-texto min-h-screen flex flex-col">
 
-  <main class="flex-1">
+  <nav aria-label="Principal" class="bg-esmalte text-white">
+    <div class="flex flex-wrap gap-6 max-w-6xl mx-auto px-4 py-2">
+      <a href="{{ url_for('main.index') }}">Inicio</a>
+      <a href="{{ url_for('main.catalogo') }}">Catálogo</a>
+      <a href="{{ url_for('main.mapa') }}">Mapa de estaciones</a>
+    </div>
+  </nav>
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-10">
     {% block content %}{% endblock %}
   </main>
-
+  {% block scripts %}{% endblock %}
 </body>
 </html>

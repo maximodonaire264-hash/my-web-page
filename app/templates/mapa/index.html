@@ -1,71 +1,33 @@
 {% extends "base.html" %}
-{% block titulo %}Mapa de la red - Trenes{% endblock %}
-
+{% block title %}Mapa de estaciones · Trenes argentinos{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.css"
-      integrity="sha256-AWTc12F4bU4GqRtfkaV/Tgn6ZxlRNjBJnTsXVNtP4XM="
-      crossorigin="anonymous">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">
 <style>
-  #mapa {
-    min-height: 28rem;
-  }
+  #mapa { height: clamp(22rem, 62vh, 40rem); }
 </style>
 {% endblock %}
 
-{% block contenido %}
+{% block content %}
 <section>
-  <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Explorá la red</p>
-  <h1 class="mt-2 text-4xl font-bold">Mapa de estaciones</h1>
-  <p class="mt-2 max-w-2xl text-slate-600">
-    Consultá algunas estaciones ferroviarias argentinas y ampliá el mapa para recorrer
-    cada región.
-  </p>
-
-  <div id="mapa" class="mt-6 w-full rounded-lg border border-slate-200 shadow-sm"
-       role="application" aria-label="Mapa interactivo de estaciones ferroviarias"></div>
-  <p id="mapa-estado" class="mt-3 text-sm text-slate-500" aria-live="polite">
-    Cargando estaciones...
+  <h1 class="font-display text-3xl">Mapa de estaciones y ramales</h1>
+  <p class="mt-2">Elegí una estación o tocá un recorrido para ver la línea y el ramal.</p>
+  <div class="mt-5">
+    <label for="estacion">Ir a una estación</label>
+    <select id="estacion" class="border px-3 py-2" disabled>
+      <option value="">Toda la red</option>
+    </select>
+  </div>
+  <div id="mapa" class="mt-2 w-full border border-tinta/20"
+       data-red="{{ url_for('main.red_ferroviaria') }}"
+       aria-label="Mapa de la red ferroviaria"></div>
+  <p id="mapa-estado" class="mt-2" role="status">Cargando la red ferroviaria…</p>
+  <p class="text-sm text-riel">Estaciones y recorridos de
+    <a class="underline" href="https://data.buenosaires.gob.ar/dataset/estaciones-ferrocarril">Buenos Aires Data</a>
+    (<a class="underline" href="https://creativecommons.org/licenses/by/2.5/ar/">CC BY 2.5 AR</a>).
   </p>
 </section>
 {% endblock %}
 
 {% block scripts %}
-<script type="importmap">
-{
-  "imports": {
-    "leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js"
-  },
-  "integrity": {
-    "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js": "sha256-fRxwnl7F1oxlc3UchsWMQTaexLgt14hIMYKEjoeSdZ8="
-  }
-}
-</script>
-<script type="module">
-  import { Map as LeafletMap, TileLayer, Marker } from 'leaflet';
-
-  const estaciones = [
-    { nombre: 'Retiro Mitre', linea: 'Mitre', lat: -34.5923, lng: -58.3747 },
-    { nombre: 'Constitución', linea: 'Roca', lat: -34.6277, lng: -58.3816 },
-    { nombre: 'Once de Septiembre', linea: 'Sarmiento', lat: -34.6083, lng: -58.4061 },
-    { nombre: 'La Plata', linea: 'Roca', lat: -34.9205, lng: -57.9536 },
-    { nombre: 'Rosario Norte', linea: 'Mitre', lat: -32.9325, lng: -60.6657 },
-  ];
-
-  const mapa = new LeafletMap('mapa').setView([-36.7, -61.5], 5);
-
-  new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  }).addTo(mapa);
-
-  estaciones.forEach((estacion) => {
-    new Marker([estacion.lat, estacion.lng])
-      .addTo(mapa)
-      .bindPopup(`<strong>${estacion.nombre}</strong><br>${estacion.linea}`);
-  });
-
-  document.getElementById('mapa-estado').textContent =
-    `${estaciones.length} estaciones disponibles en el mapa.`;
-</script>
+<script type="module" src="{{ url_for('static', filename='js/mapa.js') }}"></script>
 {% endblock %}

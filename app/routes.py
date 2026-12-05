@@ -1,18 +1,33 @@
-from flask import Blueprint, render_template, request
+from pathlib import Path
+
+from flask import Blueprint, current_app, render_template, request, send_file
 from .models import Tren, TipoTren
+from .red_ferroviaria import ARCHIVO_RED
 
 bp = Blueprint("main", __name__)
 
 @bp.route("/")
 def index():
     destacados = Tren.query.limit(3).all()
-    return render_template("index.html", destacados=destacados)
+    return render_template("index.html", trenes=destacados)
 
 @bp.route("/catalogo")
 def catalogo():
     return render_template("catalogo.html",
                            trenes=Tren.query.all(),
                            tipos=TipoTren.query.all())
+
+@bp.route("/mapa")
+def mapa():
+    return render_template("mapa/index.html")
+
+
+@bp.get("/api/red-ferroviaria")
+def red_ferroviaria():
+    archivo = Path(current_app.instance_path) / ARCHIVO_RED
+    if not archivo.is_file():
+        return {"error": "Ejecutá seed.py para cargar la red ferroviaria."}, 503
+    return send_file(archivo, mimetype="application/geo+json", conditional=True)
 
 @bp.route("/catalogo/buscar")
 def buscar():

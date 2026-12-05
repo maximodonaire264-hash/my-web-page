@@ -1,31 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Trenes argentinos{% endblock %}</title>
-
-  <!-- Tipografías -->
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Source+Serif+4:wght@400&display=swap" rel="stylesheet">
-
-  <!-- Tu CSS (está en app/static/css/styles.css) -->
+  <title>{% block title %}Archivo ferroviario argentino{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/archivo.css') }}">
   {% block extra_head %}{% endblock %}
-
-  <!-- HTMX y Alpine -->
-  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
-  <script src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
 </head>
-<body class="bg-balasto text-tinta font-texto min-h-screen flex flex-col">
-
-  <nav aria-label="Principal" class="bg-esmalte text-white">
-    <div class="flex flex-wrap gap-6 max-w-6xl mx-auto px-4 py-2">
-      <a href="{{ url_for('main.index') }}">Inicio</a>
-      <a href="{{ url_for('main.catalogo') }}">Catálogo</a>
-      <a href="{{ url_for('main.mapa') }}">Mapa de estaciones</a>
-    </div>
-  </nav>
-  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-10">
+<body class="sitio">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  {% include "components/_navbar.html" %}
+  <main id="contenido" class="pagina">
     {% block content %}{% endblock %}
   </main>
   {% block scripts %}{% endblock %}

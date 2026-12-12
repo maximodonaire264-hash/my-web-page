@@ -16,6 +16,8 @@ def index():
 def catalogo():
     return render_template("catalogo.html",
                            trenes=trenes_filtrados(),
+                           busqueda=request.args.get("q", "").strip(),
+                           tipo_nombre=_nombre_tipo_elegido(),
                            tipos=TipoTren.query.filter(TipoTren.trenes.any()).order_by(TipoTren.nombre).all())
 
 @bp.route("/mapa")
@@ -30,6 +32,14 @@ def red_ferroviaria():
         return {"error": "Ejecutá seed.py para cargar la red ferroviaria."}, 503
     return send_file(archivo, mimetype="application/geo+json", conditional=True)
 
+def _nombre_tipo_elegido():
+    tipo = request.args.get("tipo", "")
+    if not tipo.isdigit():
+        return ""
+    elegido = TipoTren.query.filter_by(id=int(tipo)).first()
+    return elegido.nombre if elegido else ""
+
+
 def trenes_filtrados():
     q = request.args.get("q", "").strip()
     tipo = request.args.get("tipo", "")
@@ -43,7 +53,10 @@ def trenes_filtrados():
 
 @bp.route("/catalogo/buscar")
 def buscar():
-    return render_template("_lista_trenes.html", trenes=trenes_filtrados())
+    return render_template("_lista_trenes.html",
+                           trenes=trenes_filtrados(),
+                           busqueda=request.args.get("q", "").strip(),
+                           tipo_nombre=_nombre_tipo_elegido())
 
 @bp.route("/tren/<int:tren_id>")
 def tren_detalle(tren_id):

@@ -59,6 +59,11 @@
 .cabecera-seccion { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.1rem; }
 .cabecera-seccion h2, .tramo h2, .titulo-pagina, .ficha h1 { font: 400 clamp(2.1rem, 3.8vw, 3.2rem)/1.1 var(--editorial); letter-spacing: -.045em; }
 .grilla-trenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem); }
+/* Sin resultados: mensaje centrado y con aire, separado de los filtros. */
+.sin-resultados { grid-column: 1 / -1; display: grid; justify-items: center; gap: .9rem; text-align: center; padding: clamp(2.5rem, 6vw, 4.5rem) 1rem; margin-top: 1rem; }
+.sin-resultados-dibujo { width: min(11rem, 60%); height: auto; color: var(--secundario); }
+.sin-resultados-titulo { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.25 var(--editorial); letter-spacing: -.02em; margin: 0; max-width: 34ch; }
+.sin-resultados-sugerencia { color: var(--secundario); margin: 0; }
 .tarjeta-tren { border: 1px solid var(--borde); background: #fffefa; }
 .tarjeta-tren:hover { border-color: var(--tinta); }
 .tarjeta-tren > a { height: 100%; display: block; }

@@ -2,6 +2,31 @@
   {% for tren in trenes %}
     {% include "components/_card_tren.html" %}
   {% else %}
-    <p>No se encontraron trenes.</p>
+    {% set termino = (busqueda if busqueda is defined else '') or (q if q is defined else '') or (request.args.get('q', '') if request is defined else '') %}
+    {% set termino = termino | trim %}
+    {% set tipo_obj = tipo_elegido if tipo_elegido is defined else '' %}
+    {% set tipo_mostrado = (tipo_nombre if tipo_nombre is defined else '') or (tipo_obj.nombre if tipo_obj and tipo_obj.nombre is defined else '') or (tipo_obj if tipo_obj is string else '') %}
+    <div class="sin-resultados">
+      <svg class="sin-resultados-dibujo" viewBox="0 0 140 72" aria-hidden="true" focusable="false">
+        <path d="M10 58 H130 M10 50 H130" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M22 46 V62 M42 46 V62 M62 46 V62 M82 46 V62 M102 46 V62 M122 46 V62" stroke="currentColor" stroke-width="3"/>
+        <path d="M118 50 V22" stroke="currentColor" stroke-width="3"/>
+        <circle cx="118" cy="14" r="8" fill="#b42318"/>
+        <circle cx="118" cy="14" r="3" fill="#fff4e8"/>
+      </svg>
+      <p class="sin-resultados-titulo">
+        {% if termino and tipo_mostrado %}
+          No encontramos trenes que se llamen «{{ termino }}» del tipo «{{ tipo_mostrado }}».
+        {% elif termino %}
+          No encontramos trenes que se llamen «{{ termino }}».
+        {% elif tipo_mostrado %}
+          No encontramos trenes del tipo «{{ tipo_mostrado }}».
+        {% else %}
+          No encontramos trenes.
+        {% endif %}
+      </p>
+      <p class="sin-resultados-sugerencia">Probá con otra palabra o mirá todo el catálogo.</p>
+      <a class="boton" href="{{ url_for('main.catalogo') }}">Ver todo el catálogo</a>
+    </div>
   {% endfor %}
 </div>

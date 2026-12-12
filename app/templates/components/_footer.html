@@ -1,6 +1,41 @@
-<footer class="bg-tinta text-balasto/80 mt-16">
-  <div class="mx-auto max-w-6xl px-4 py-8 flex flex-wrap justify-between gap-4 text-sm">
-    <p>Trenes argentinos. Un proyecto de aficionados a los ferrocarriles.</p>
-    <p>Mapa: colaboradores de OpenStreetMap.</p>
+<footer class="pie">
+  <div class="pie__interior">
+
+    <section class="pie__marca" aria-label="Sobre el proyecto">
+      <p class="pie__logo">
+        <span class="pie__emblema" aria-hidden="true">AF</span>
+        <span class="pie__nombre">Archivo Ferroviario</span>
+      </p>
+      <p class="pie__frase">Un archivo abierto de los trenes de la Argentina: fichas, estaciones y fotos para recorrer su historia.</p>
+    </section>
+
+    <nav class="pie__nav" aria-label="Secciones del sitio">
+      <h2 class="pie__titulo">Explorar</h2>
+      <ul>
+        <li><a href="{{ url_for('main.index') }}">Inicio</a></li>
+        <li><a href="{{ url_for('catalogo.index') }}">Catálogo</a></li>
+        <li><a href="{{ url_for('mapa.index') }}">Mapa</a></li>
+        {# Cuando existan, agregá acá: Historia, Trivia, Glosario #}
+      </ul>
+    </nav>
+
+    <section class="pie__creditos" aria-labelledby="pie-creditos">
+      <h2 id="pie-creditos" class="pie__titulo">Créditos</h2>
+      <ul>
+        <li>
+          Mapa:
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap<span class="pie__oculto"> (se abre en una pestaña nueva)</span></a>
+        </li>
+        <li>
+          Estaciones:
+          <a href="https://data.buenosaires.gob.ar" target="_blank" rel="noopener noreferrer">Buenos Aires Data<span class="pie__oculto"> (se abre en una pestaña nueva)</span></a>
+        </li>
+        <li>
+          Fotos:
+          <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="pie__oculto"> (se abre en una pestaña nueva)</span></a>
+        </li>
+      </ul>
+    </section>
+
   </div>
 </footer>

@@ -110,3 +110,84 @@
   .portada-foto { aspect-ratio: 1.8; }
   .cabecera-seccion .enlace { font-size: .92rem; }
 }
+/* ===== Pie de página ===== */
+.pie {
+  /* Si arriba de todo ya definís estos colores, reemplazá cada valor por var(--tu-variable). */
+  --pie-fondo: #1F2A2E;
+  --pie-texto: #E9ECE6;
+  --pie-texto-suave: rgba(233, 236, 230, .8);
+  --pie-acento: #F0BE5E;
+  --pie-borde: rgba(233, 236, 230, .35);
+
+  margin-top: 4rem;
+  background: var(--pie-fondo);
+  color: var(--pie-texto);
+  border-top: 4px solid var(--pie-acento);
+}
+
+/* En celular: una sola columna. */
+.pie__interior {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.pie__logo { display: flex; align-items: center; gap: .75rem; margin: 0; }
+
+.pie__emblema {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--pie-acento);
+  color: var(--pie-acento);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pie__nombre {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pie__frase { margin: .75rem 0 0; max-width: 32ch; color: var(--pie-texto-suave); line-height: 1.5; }
+
+.pie__titulo {
+  margin: 0 0 .5rem;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--pie-acento);
+}
+
+.pie ul { list-style: none; margin: 0; padding: 0; }
+.pie li { color: var(--pie-texto-suave); }
+
+.pie a {
+  display: inline-block;
+  padding: .3rem 0;            /* área de toque cómoda en celular */
+  color: var(--pie-texto);
+  text-decoration: underline;
+  text-decoration-color: var(--pie-borde);
+  text-underline-offset: .2em;
+}
+.pie a:hover { color: var(--pie-acento); text-decoration-color: currentColor; }
+.pie a:focus-visible { outline: 3px solid var(--pie-acento); outline-offset: 2px; }
+
+/* Texto solo para lectores de pantalla. */
+.pie__oculto {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* En pantallas anchas: tres columnas. */
+@media (min-width: 48em) {
+  .pie__interior { grid-template-columns: 1.4fr 1fr 1.4fr; gap: 3rem; }
+}

@@ -7,6 +7,12 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/archivo.css') }}">
   {% block extra_head %}{% endblock %}
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}" sizes="32x32">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+<link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+<meta name="theme-color" content="#1D4E7A">
+
 </head>
 <body class="sitio">
   <a class="salto" href="#contenido">Saltar al contenido</a>

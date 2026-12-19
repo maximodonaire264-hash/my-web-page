@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Estación no encontrada - Archivo Ferroviario{% endblock %}
+
+{% block content %}
+<section class="no-encontrada">
+  <p class="no-encontrada__cartel">Error <span>404</span></p>
+
+  <h1 class="no-encontrada__titulo">Esta estación no figura en el recorrido</h1>
+  <p class="no-encontrada__texto">La página que buscás no existe o cambió de lugar. Volvé a la terminal y elegí otro destino.</p>
+
+  <div class="no-encontrada__botones">
+    <a class="no-encontrada__boton" href="{{ url_for('main.index') }}">Ir al inicio</a>
+    <a class="no-encontrada__boton no-encontrada__boton--secundario" href="{{ url_for('catalogo.index') }}">Ver el catálogo</a>
+  </div>
+
+  {# Decoración: una vía que termina de golpe. No aporta información, por eso se oculta a lectores de pantalla. #}
+  <div class="no-encontrada__via" aria-hidden="true"></div>
+</section>
+{% endblock %}

@@ -49,3 +49,7 @@ def buscar():
 def tren_detalle(tren_id):
     tren = Tren.query.get_or_404(tren_id)
     return render_template("tren_detalle.html", tren=tren, referencia=FICHAS.get(tren.imagen))
+
+@bp.app_errorhandler(404)
+def pagina_no_encontrada(error):
+    return render_template("404.html"), 404

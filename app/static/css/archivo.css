@@ -190,4 +190,106 @@
 /* En pantallas anchas: tres columnas. */
 @media (min-width: 48em) {
   .pie__interior { grid-template-columns: 1.4fr 1fr 1.4fr; gap: 3rem; }
+
+  /* ===== Página 404 ===== */
+.no-encontrada {
+  /* Si arriba de todo ya definís estos colores, reemplazá cada valor por var(--tu-variable). */
+  --nf-tinta: #1F2A2E;
+  --nf-esmalte: #1D4E7A;
+  --nf-claro: #E9ECE6;
+  --nf-acento: #F0BE5E;
+  --nf-senal: #C98A1B;
+  --nf-riel: #566569;
+
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 4rem;
+  color: var(--nf-tinta);
+}
+
+/* Cartel de estación */
+.no-encontrada__cartel {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin: 0;
+  padding: .5rem 1.25rem;
+  background: var(--nf-esmalte);
+  border: 6px double var(--nf-claro);
+  color: #fff;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.no-encontrada__cartel span {
+  color: var(--nf-acento);
+  font-size: 4rem;
+  font-weight: 600;
+}
+
+.no-encontrada__titulo {
+  margin: 1.5rem 0 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.no-encontrada__texto {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.no-encontrada__botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+.no-encontrada__boton {
+  flex: 1 1 12rem;               /* en celular ocupan todo el ancho, uno debajo del otro */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .5rem 1.5rem;
+  background: var(--nf-senal);
+  border: 2px solid var(--nf-senal);
+  color: var(--nf-tinta);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+.no-encontrada__boton:hover { filter: brightness(1.1); }
+.no-encontrada__boton:focus-visible { outline: 3px solid var(--nf-esmalte); outline-offset: 2px; }
+
+.no-encontrada__boton--secundario {
+  background: transparent;
+  border-color: var(--nf-tinta);
+}
+.no-encontrada__boton--secundario:hover { background: var(--nf-tinta); color: var(--nf-claro); filter: none; }
+
+/* Una vía que termina de golpe, con su tope al final. Es solo decoración. */
+.no-encontrada__via {
+  position: relative;
+  width: min(100%, 28rem);
+  height: 1.5rem;
+  margin-top: 3rem;
+  background:
+    linear-gradient(var(--nf-riel), var(--nf-riel)) 0 25% / 100% 3px no-repeat,
+    linear-gradient(var(--nf-riel), var(--nf-riel)) 0 75% / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, rgba(31, 42, 46, .35) 0 8px, transparent 8px 26px);
+}
+.no-encontrada__via::after {
+  content: "";
+  position: absolute;
+  top: -.25rem;
+  right: 0;
+  bottom: -.25rem;
+  width: .5rem;
+  background: var(--nf-senal);
+}
+
+@media (min-width: 48em) {
+  .no-encontrada { padding-top: 5rem; }
+  .no-encontrada__titulo { font-size: 3.5rem; }
+  .no-encontrada__boton { flex: 0 0 auto; }
 }
